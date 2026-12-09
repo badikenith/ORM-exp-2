@@ -1,5 +1,6 @@
+
 # Ex02 Django ORM Web Application
-## Date: 9/11/2026
+## Date: 5/12/26
 
 ## AIM
 To develop a Django Application to store and retrieve data from a Vehicle Service Database platform using Object Relational Mapping(ORM).
@@ -31,38 +32,40 @@ Apply the migration files of the created app to the database
 Execute Django admin using localhost and create details for 10 entries
 
 ## PROGRAM
-MODELS.py
-
+...
+models.py
 
 from django.db import models
 from django.contrib import admin
-class Car(models.Model):
-    car_id=models.IntegerField(primary_key=True)
-    brand=models.CharField(max_length=20)
-    car_model=models.CharField(max_length=20)
-    cos_email=models.EmailField()
-    dop=models.DateField()
-class CarAdmin(admin.ModelAdmin):
-    list_display=['car_id','brand','car_model','dop']
 
+class Student_DB(models.Model):
+    Student_name = models.CharField(max_length=30)
+    roll_no = models.IntegerField(primary_key=True)
+    department = models.CharField(max_length=20)
+    year = models.IntegerField()
+    email = models.CharField(max_length=50)
 
+class Student_DBAdmin(admin.ModelAdmin):
+    list_display = ["Student_name", "roll_no", "department",
+                    "year", "email"]
 
-
-    
-ADMIN.py
-
+admin.py
 
 from django.contrib import admin
-from.models import Car,CarAdmin
-admin.site.register(Car,CarAdmin)
+from .models import Student_DB, Student_DBAdmin
+
+admin.site.register(Student_DB, Student_DBAdmin)
 
 
-   
+
+
 ## OUTPUT
-<img width="1336" height="807" alt="image" src="https://github.com/user-attachments/assets/6be1cf19-40db-4102-b4cc-8aa2fbba6aaa" />
+<img width="960" height="500" alt="Screenshot 2026-12-09 200850" src="https://github.com/user-attachments/assets/0896290a-5471-4df2-bb6a-aa00ebee11cb" />
+
+
 
 
 
 
 ## RESULT
-Thus the program for creating vehicle service Database using ORM hss been executed successfully.
+Thus the program for creating course registration Database using ORM hss been executed successfully.
